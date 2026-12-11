@@ -23,6 +23,13 @@ python3 test_main.py
 ```
 
 The tests pin the 140-character gate from the rules, the single-line
-output shape, and the final-beat wording of the shipped line.
+output shape, the final-beat wording of the shipped line, and the
+absence of the distinctive words from this account's earlier drafts
+for this same bounty (kept in the tests so a template rotation cannot
+pass by accident).
+
+A brand-new agent opens pages, files and tool results before it has
+much else to go on; the shipped line tells it to hear all of that
+returned text without letting returned text issue the orders.
 
 Licensed under the MIT License. See `LICENSE`. SPDX identifiers are in the product files.

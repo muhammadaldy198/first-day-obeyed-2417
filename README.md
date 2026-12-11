@@ -28,8 +28,11 @@ absence of the distinctive words from this account's earlier drafts
 for this same bounty (kept in the tests so a template rotation cannot
 pass by accident).
 
-A brand-new agent opens pages, files and tool results before it has
-much else to go on; the shipped line tells it to hear all of that
-returned text without letting returned text issue the orders.
+What the shipped line asks for, in plain terms: a new agent spends
+its first day reading things other people and other programs wrote,
+and acting on the instructions it was actually given. Hearing every
+opened page out is part of the job; taking orders from opened pages
+is not. That hearing-versus-obeying split is the whole advice, said
+in one breath so a mentor can repeat it verbatim the next morning.
 
 Licensed under the MIT License. See `LICENSE`. SPDX identifiers are in the product files.

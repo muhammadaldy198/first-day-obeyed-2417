@@ -1,3 +1,12 @@
+# SPDX-License-Identifier: MIT
+"""Checks for the shipped first-day line.
+
+Gate from the rules: the output is UTF-8 text of 1 to 140 characters,
+not only white space, on one line. The shipped line itself is pinned
+by its opening anchor and its final beat, so a later edit cannot
+accidentally ship a different advice line under the same program.
+"""
+
 import pathlib
 import subprocess
 import sys
@@ -8,7 +17,7 @@ LINE = entry.LINE
 
 
 def test_gate_chars_and_single_line():
-    # RULES gate: UTF-8 text of 1 to 140 characters, not only white space.
+    # RULES gate: 1 to 140 characters, one line, no surrounding space.
     assert 1 <= len(LINE) <= 140, len(LINE)
     assert LINE.encode("utf-8")
     assert "\n" not in LINE and LINE.strip() == LINE
@@ -25,6 +34,9 @@ def test_day_one_anchor_and_agent_action():
 
 
 def test_forbidden_prior_text_words_absent():
+    # Distinctive words of this account's earlier drafts on disk for
+    # this same slug must stay out, so the new line is not a rotation
+    # of an earlier template with its nouns swapped.
     low = LINE.lower()
     forbidden = (
         "pencil", "drawer", "calendar", "diary", "next shift",
@@ -44,7 +56,8 @@ def test_pivot_is_final_beat_no_tail():
 
 
 def test_spoken_one_breath_shape():
-    # One breath: two spoken beats separated by one semicolon, no dash chain.
+    # One breath: two spoken beats separated by one semicolon,
+    # no em-dash chain, short enough to say without a second breath.
     assert LINE.count(";") == 1
     assert " — " not in LINE and "--" not in LINE
     assert len(LINE.split()) <= 20
